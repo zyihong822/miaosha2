@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>MiaoSha.com</title>
+    <link rel="stylesheet" href="assets/style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-i18n="skipLink">跳到主要内容</a>
+
+    <div id="phone-shell" class="phone-shell" data-device-frame="iphone-pro">
+      <div class="phone-shell-bezel">
+        <div class="phone-shell-status" aria-hidden="true">
+          <span class="phone-shell-cutout"></span>
+        </div>
+        <div class="phone-shell-screen">
+          <header class="site-header" role="banner">
+            <div class="brand">
+              <span class="logo" aria-hidden="true">◇</span>
+              <span class="name">MiaoSha.com</span>
+            </div>
+            <div class="market-switch" role="group">
+              <button type="button" class="market-btn is-active" data-market="cn" aria-pressed="true" data-i18n="marketCn">
+                中国版
+              </button>
+              <button type="button" class="market-btn" data-market="intl" aria-pressed="false" data-i18n="marketIntl">
+                海外版
+              </button>
+            </div>
+          </header>
+
+          <div class="phone-shell-body">
+    <main id="main" class="main" tabindex="-1">
+      <!-- Question -->
+      <section id="screen-question" class="screen" aria-labelledby="models-fieldset-legend prompt-field-label">
+        <fieldset class="models-fieldset">
+          <legend class="models-fieldset-legend" id="models-fieldset-legend">
+            <span class="models-legend-row">
+              <span class="models-legend-label" data-i18n="legendModels"></span>
+              <button type="button" id="btn-models-toggle-all" class="btn-model-bulk">取消全选</button>
+            </span>
+          </legend>
+
+          <div class="models-regions">
+            <div class="region">
+              <h3 class="region-title" data-i18n="regionChina"></h3>
+              <ul class="model-list" id="models-cn"></ul>
+            </div>
+
+            <div class="region">
+              <h3 class="region-title" data-i18n="regionOverseas"></h3>
+              <ul class="model-list" id="models-intl"></ul>
+            </div>
+          </div>
+
+          <p id="model-error" class="inline-error models-inline-error" role="alert" hidden></p>
+        </fieldset>
+
+        <label class="field-label" id="prompt-field-label" for="prompt-input">
+          <span class="field-label-row">
+            <span class="field-label-icon" aria-hidden="true">
+              <img
+                class="field-label-icon-img"
+                src="assets/icons/shopping-needs.png"
+                alt=""
+                width="64"
+                height="64"
+                decoding="async"
+              />
+            </span>
+            <span class="field-label-copy">
+              <span data-i18n="labelPrompt"></span>
+              <span class="sr-only" data-i18n="labelPromptSr"></span>
+            </span>
+          </span>
+        </label>
+        <div class="prompt-input-wrap">
+          <div class="prompt-input-meta">
+            <p id="prompt-voice-hint" class="prompt-voice-hint"></p>
+          </div>
+          <div class="prompt-input-row">
+            <button
+              type="button"
+              id="btn-prompt-speech"
+              class="btn-prompt-speech"
+              aria-pressed="false"
+              aria-controls="prompt-input"
+            >
+              <svg class="btn-prompt-speech__svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path
+                  fill="currentColor"
+                  d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3Zm5.5-3a5.5 5.5 0 0 1-11 0H5a7 7 0 0 0 6 6.92V20H9v2h6v-2h-2v-2.08A7 7 0 0 0 19 11h-1.5Z"
+                />
+              </svg>
+            </button>
+            <div class="prompt-textfield">
+              <textarea
+                id="prompt-input"
+                class="prompt-input"
+                maxlength="200"
+                rows="3"
+                autocomplete="off"
+                data-i18n-placeholder="placeholder"
+              ></textarea>
+              <span id="char-count" class="char-count" aria-live="polite">0 / 200</span>
+            </div>
+          </div>
+        </div>
+
+        <p id="form-error" class="inline-error" role="alert" hidden></p>
+
+        <p id="busy-hint" class="busy-hint is-hidden" aria-live="polite" data-i18n="loadingDesc"></p>
+        <button type="button" id="btn-submit" class="btn btn-primary" data-i18n="btnStart"></button>
+      </section>
+    </main>
+          </div>
+          <div class="phone-shell-home" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Results modal -->
+    <div
+      id="results-root"
+      class="modal-root is-hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="results-heading"
+    >
+      <div class="modal-backdrop" id="modal-backdrop"></div>
+      <div class="modal-panel">
+        <div class="modal-toolbar">
+          <h2 id="results-heading" class="modal-title" data-i18n="resultsTitle"></h2>
+          <button
+            type="button"
+            id="btn-new-round"
+            class="btn btn-secondary btn-results-new-round"
+            data-i18n="btnNewRound"
+          ></button>
+        </div>
+
+        <div id="results-model-filters" class="results-model-filters" role="group" hidden></div>
+
+        <div id="cards-scroller" class="cards-scroller" role="region" tabindex="0">
+          <div id="cards-track" class="cards-track"></div>
+        </div>
+
+        <div id="results-live" class="sr-only" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <!-- 模型快照 / 品牌追问（叠在结果层之上） -->
+    <div
+      id="leaf-modal-root"
+      class="modal-root leaf-modal is-hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="leaf-modal-title"
+    >
+      <div class="modal-backdrop" id="leaf-modal-backdrop"></div>
+      <div class="modal-panel leaf-modal-panel">
+        <div class="modal-toolbar">
+          <h2 id="leaf-modal-title" class="modal-title"></h2>
+          <button type="button" id="leaf-modal-close" class="btn btn-ghost" data-i18n="leafClose">关闭</button>
+        </div>
+        <div id="leaf-modal-body" class="leaf-modal-body"></div>
+        <div id="leaf-toast" class="leaf-toast" role="status" aria-live="polite" hidden></div>
+      </div>
+    </div>
+
+    <script src="assets/app.js" defer></script>
+  </body>
+</html>
